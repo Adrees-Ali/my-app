@@ -1,0 +1,93 @@
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 60px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #333;
+  }
+
+  .container {
+    background: #ffffff;
+    padding: 25px;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  }
+
+  .input-group {
+    display: flex;
+    margin-bottom: 20px;
+  }
+
+  input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+  }
+
+  input:focus {
+    border-color: #4CAF50;
+  }
+
+  button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+  }
+
+  button:hover {
+    opacity: 0.9;
+  }
+
+  .add-btn {
+    background: #4CAF50;
+    color: white;
+    margin-left: 8px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    background: #f9fafc;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #eee;
+  }
+
+  li span {
+    flex: 1;
+  }
+
+  .edit-btn {
+    background: #2196F3;
+    color: white;
+    margin-left: 8px;
+  }
+
+  .delete-btn {
+    background: #f44336;
+    color: white;
+    margin-left: 5px;
+  }
+

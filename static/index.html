@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Todo App</title>
+  <link rel="stylesheet" href="/static/style.css">
+
+</head>
+<body>
+
+  <div class="container">
+    <h2>My Todo App</h2>
+
+    <div class="input-group">
+      <input id="todoInput" placeholder="Enter todo..." />
+      <button class="add-btn" onclick="addTodo()">Add</button>
+    </div>
+
+    <ul id="todoList"></ul>
+</div>
+
+
+<script>
+  const API = "/todos"
+
+// Load todos on page load
+window.onload = loadTodos
+
+async function loadTodos() {
+  const res = await fetch(API)
+  const todos = await res.json()
+
+  const list = document.getElementById("todoList")
+  list.innerHTML = ""
+
+  todos.forEach(todo => {
+    const li = document.createElement("li")
+
+      li.innerHTML = `
+        <span>${todo.title}</span>
+        <button class="edit-btn" onclick="editTodo(${todo.id}, '${todo.title}')">Edit</button>
+        <button class="delete-btn" onclick="deleteTodo(${todo.id})">Delete</button>
+      `
+
+    list.appendChild(li)
+  })
+}
+
+// Add Todo
+async function addTodo() {
+  const input = document.getElementById("todoInput")
+
+  if (!input.value) return alert("Enter something")
+
+  await fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title: input.value })
+  })
+
+  input.value = ""
+  loadTodos()
+}
+
+// Delete Todo
+async function deleteTodo(id) {
+  await fetch(`${API}/${id}`, {
+    method: "DELETE"
+  })
+
+  loadTodos()
+}
+
+// Edit Todo
+async function editTodo(id, oldTitle) {
+  const newTitle = prompt("Edit todo:", oldTitle)
+  if (!newTitle) return
+
+  await fetch(`${API}/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title: newTitle })
+  })
+
+  loadTodos()
+}
+</script>
+
+</body>
+</html>
